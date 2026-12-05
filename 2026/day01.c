@@ -2,7 +2,7 @@
 #include <limits.h>
 
 int main() {
-	FILE *f = fopen("day1input.txt", "r");
+	FILE *f = fopen("day01input.txt", "r");
 	if (f == NULL) {
 		printf("Can't open day1input.txt");
 		return 1;
