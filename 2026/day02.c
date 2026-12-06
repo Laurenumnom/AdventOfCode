@@ -4,6 +4,7 @@
 int main() {
     unsigned int dist = 0;
     const unsigned char loop[6] = {'r','o','y','g','b','v'};
+    unsigned int occurences[6] = {0,0,0,0,0,0};
 
     FILE *f = fopen("day02input.txt", "r");
     if (f == NULL) {
@@ -16,6 +17,16 @@ int main() {
     int c;
     while ((c=fgetc(f)) != EOF) {
         if (c=='\n') continue;
+
+        //add to counter
+        for (int i=0;i<6;i++) {
+            if (c == loop[i]) {
+                occurences[i]++;
+                break;
+            }
+        }
+
+        //distance
         do {
             dist++;
             current++;
@@ -23,7 +34,18 @@ int main() {
         } while (loop[current] != c);
     }
 
-    printf("part1: %d\n", dist);
+    //part2
+    unsigned int longDist = occurences[0]*6;
+    for (int i=5;i>0;i--) {
+        if (occurences[i]==0) {
+            longDist--;
+            continue;
+        }
+        longDist += 5;
+        longDist += (occurences[i]-1)*6;
+    }
+
+    printf("part1: %d\npart2: %d\n", dist, longDist);
     fclose(f);
     return 0;
 }
